@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <!-- Required for lock task mode -->
+        <force-lock/>
+        <!-- Additional policies for kiosk security -->
+        <disable-keyguard-features/>
+        <disable-camera/>
+    </uses-policies>
+</device-admin>

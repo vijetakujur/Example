@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+>
+
+    <!-- Permission for foreground services (if needed) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Permission for scheduling alarms (for PendingIntent tests) -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Android 14+ requires USE_EXACT_ALARM for exact alarms -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    
+    <!-- Kiosk mode permissions -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Lock task mode permission (for automatic pinning) -->
+    <uses-permission android:name="android.permission.BIND_DEVICE_ADMIN" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        
+        <!-- Login Activity - Entry point -->
+        <activity android:name="com.example.afsal.notes.kiosk.LoginActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        
+        <!-- Guest Kiosk Activity -->
+        <activity android:name="com.example.afsal.notes.kiosk.GuestKioskActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.Fullscreen"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTask"
+            android:lockTaskMode="if_whitelisted"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:stateNotNeeded="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"/>
+        
+        <!-- Admin Settings Activity -->
+        <activity android:name="com.example.afsal.notes.kiosk.AdminSettingsActivity"
+            android:exported="false"
+            android:parentActivityName="com.example.afsal.notes.views.MainActivity"/>
+        
+        <activity android:name="com.example.afsal.notes.views.MainActivity"
+            android:exported="false">
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.example.afsal.notes.views.NewNote"
+            android:parentActivityName="com.example.afsal.notes.views.MainActivity" />
+        <activity
+            android:name="com.example.afsal.notes.pref.SettingsActivity"
+            android:label="@string/title_activity_settings"
+            android:parentActivityName="com.example.afsal.notes.views.MainActivity" />
+        <activity android:name="com.example.afsal.notes.views.GuestModeActivity"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Test service to demonstrate Android 15 background launch restrictions -->
+        <service
+            android:name="com.example.afsal.notes.test.BackgroundLaunchTestService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- PendingIntent test for Android 15 background launch restrictions -->
+        <receiver
+            android:name="com.example.afsal.notes.test.PendingIntentBackgroundTest"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- FAILURE TESTS: Intentionally trigger Android 15 restrictions -->
+        <service
+            android:name="com.example.afsal.notes.test.ForceBackgroundLaunchFailure"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.example.afsal.notes.test.KillAppAndLaunchTest"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.example.afsal.notes.test.PendingIntentBlockingTest"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- PURE THREAD TEST: Should actually trigger the restriction -->
+        <service
+            android:name="com.example.afsal.notes.test.PureBackgroundThreadTest"
+            android:enabled="true"
+            android:exported="false" />
+        
+        <!-- Kiosk Device Admin Receiver for Device Owner Mode -->
+        <receiver
+            android:name="com.example.afsal.notes.kiosk.KioskDeviceAdminReceiver"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_receiver" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.LOCK_TASK_ENTERING" />
+                <action android:name="android.app.action.LOCK_TASK_EXITING" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

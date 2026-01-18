@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/preferences"
+        android:onClick="loadPreferences"
+        android:title="Preferences"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/test_bg_launch"
+        android:onClick="testBackgroundLaunch"
+        android:title="Test Android 15 BG Launch"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/test_enhanced_bg_launch"
+        android:onClick="testEnhancedBackgroundLaunch"
+        android:title="Enhanced A15 Test (All Restrictions)"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/test_pendingintent_bg_launch"
+        android:onClick="testPendingIntentBackgroundLaunch"
+        android:title="PendingIntent Test (AlarmManager)"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/test_force_failure"
+        android:onClick="testForceBackgroundLaunchFailure"
+        android:title="FORCE FAILURE Test"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/test_kill_and_launch"
+        android:onClick="testKillAppAndLaunch"
+        android:title="Kill App and Launch Test"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/test_pendingintent_blocking"
+        android:onClick="testPendingIntentBlocking"
+        android:title="PendingIntent Block Test"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/test_pure_thread"
+        android:onClick="testPureBackgroundThread"
+        android:title="PURE THREAD Test (Should Block!)"
+        app:showAsAction="never" />
+</menu>
